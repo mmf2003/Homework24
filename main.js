@@ -5,14 +5,17 @@
  Функція повинна приймати масив чисел та повертати їх суму.
 */
 
+console.log(`#1
+Розробити функцію, яка використовує метод reduce масиву для обчислення суми усіх елементів масиву чисел.`);
+
 function sumArray(numbers) {
-  // code here
+    return numbers.reduce((acc, current) => acc + current, 0);
 }
 
-// Використання функції
-// const exampleArray = [1, 2, 3, 4, 5]
-// const sum = sumArray(exampleArray)
-// console.log('Сума елементів масиву:', sum) // Виведення суми
+console.log('Використання функції'); 
+const exampleArray = [1, 2, 3, 4, 5];
+const sum = sumArray(exampleArray);
+console.log('Сума елементів масиву:', sum); // Виведення суми
 
 
 /*
@@ -21,14 +24,18 @@ function sumArray(numbers) {
  * Розробити функцію, яка використовує метод map масиву для створення нового масиву, в якому кожен елемент буде вдвічі більшим за елементи вхідного масиву чисел.
 */
 
+console.log(`#2
+Розробити функцію, яка використовує метод map масиву для створення нового масиву, в якому кожен елемент буде вдвічі більшим за елементи вхідного масиву чисел.`);
+
 function doubleArrayElements(numbers) {
-  // code here
+	return numbers.map((num) => num * 2);
 }
 
-// Використання функції
-// const exampleArray = [1, 2, 3, 4, 5]
-// const doubledArray = doubleArrayElements(exampleArray)
-// console.log('Подвоєні елементи масиву:', doubledArray) // Виведення подвоєних елементів
+console.log('Використання функції'); 
+const exampleArray2 = [1, 2, 3, 4, 5]
+const doubledArray = doubleArrayElements(exampleArray2)
+console.log('Початковий масив:', exampleArray2)
+console.log('Подвоєні елементи масиву:', doubledArray) // Виведення подвоєних елементів
 
 
 /*
@@ -51,15 +58,40 @@ function doubleArrayElements(numbers) {
  * - Код має бути написаний з урахуванням принципів чистого коду, забезпечуючи читабельність та легкість підтримки.
 */
 
+
+console.log(`#3
+Розробити клас SkillsManager, що відповідає за управління списком навичок. Клас повинен включати:`);
+
 class SkillsManager {
-  // code here
+	constructor() {    // надо еще поработать
+		this.skills = [];
+	}
+
+	addSkill(skill) {
+		if (typeof skill === 'string' && skill.length >= 2 && isNaN(Number(skill))) { // проверка
+		this.skills.push(skill); // заполняем массив
+		return skill; // возвращаем как в условии
+		}
+
+		return null; 
+	}
+
+	getAllSkills() {
+		return this.skills; //возвращаем все скилы
+	}
 }
 
-// const skillsManager = new SkillsManager()
-//
-// console.log(skillsManager.addSkill('JavaScript'))
-// console.log(skillsManager.addSkill('CSS'))
-// console.log(skillsManager.getAllSkills())
+console.log('Використання функції'); 
+const skillsManager = new SkillsManager();
+console.log(skillsManager.addSkill('JavaScript'));
+console.log(skillsManager.addSkill('CSS'));
+console.log(skillsManager.getAllSkills());
+console.log(skillsManager.addSkill(null));
+console.log(skillsManager.addSkill(1234));
+console.log(skillsManager.addSkill('1'));
+console.log(skillsManager.addSkill('12'));
+console.log(skillsManager.getAllSkills());
+console.log('Пришлось добавить еще одну проверку = isNaN(Number(skill)), чтоб строчку `12` не добавляло как скилл!!!!')
 
 
 /*
@@ -76,26 +108,30 @@ class SkillsManager {
  * Об'єкти DateCalculator мають створюватися за допомогою ключового слова new і використання функції-конструктора.
  */
 
+console.log(`#4
+Задача: Калькулятор дат.`);
+
 function DateCalculator(initialDate) {
-  this.addDays = function(days) {
-    // code here
-  }
+	this.date = new Date(initialDate);
 
-  this.subtractDays = function(days) {
-    // code here
-  }
+	this.addDays = function(days) {
+		this.date.setDate(this.date.getDate() + days);
+	};
 
-  this.getResult = function() {
-    // code here
-  }
+	this.subtractDays = function(days) {
+		this.date.setDate(this.date.getDate() - days);
+	};
+
+	this.getResult = function() {
+		return this.date.toISOString().split('T')[0]; //классное решение, чтоб не использовать кучу переменных.
+	};
 }
 
-// Демонстрація використання
-// const dateCalculator = new DateCalculator('2023-01-01')
-// dateCalculator.addDays(5)
-// console.log(dateCalculator.getResult()) // Виводить нову дату після додавання днів
-//
-// dateCalculator.subtractDays(3)
-// console.log(dateCalculator.getResult()) // Виводить нову дату після віднімання днів
+console.log('Демонстрація використання');
+const dateCalculator = new DateCalculator('2023-01-01')
+dateCalculator.addDays(5)
+console.log(dateCalculator.getResult()) // Виводить нову дату після додавання днів
+dateCalculator.subtractDays(3)
+console.log(dateCalculator.getResult()) // Виводить нову дату після віднімання днів
 
 export { doubleArrayElements, sumArray, SkillsManager, DateCalculator }
